@@ -1,0 +1,19 @@
+export class BasePage {
+
+    constructor(page) {
+        this.page = page;
+    }
+
+    async navigate(url) {
+        await this.page.goto(url);
+    }
+
+    async getTitle() {
+        return await this.page.title();
+    }
+
+    async waitForLoad(){
+        await this.page.waitForLoadState('domcontentloaded');
+    }
+    
+};
